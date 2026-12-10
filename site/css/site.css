@@ -127,11 +127,10 @@ h1 {
   --offset-left: var(--cyan);
   --offset-right: var(--magenta);
   --offset-y: 0;
-  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-size: clamp(2rem, 12cqi, 6.5rem);
   text-shadow:
     calc(var(--offset) * -1) 0 var(--offset-left),
     var(--offset) var(--offset-y) var(--offset-right);
-  font-size: clamp(2rem, 12cqi, 6.5rem);
 }
 
 .page,
