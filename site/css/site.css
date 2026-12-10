@@ -51,6 +51,14 @@
 
   --font-display: "Bowlby One", Impact, "Arial Black", sans-serif;
   --font-tag: "Permanent Marker", "Comic Sans MS", cursive;
+  --focus-ring: 3px solid var(--yellow);
+  --focus-ring-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 1.25rem;
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -123,6 +131,12 @@ h1 {
   text-shadow:
     calc(var(--offset) * -1) 0 var(--offset-left),
     var(--offset) var(--offset-y) var(--offset-right);
+  font-size: clamp(2rem, 12cqi, 6.5rem);
+}
+
+.page,
+.feature {
+  container-type: inline-size;
 }
 
 /* ------------------------------------------------------------------ */
@@ -137,21 +151,34 @@ h1 {
 }
 
 .site-header a {
-  color: var(--primary);
-  font-size: 1.1rem;
-  font-weight: 400;
+  display: inline-block;
+  padding-block: 0.6rem;
+  color: var(--cyan);
+  font-size: 1.15rem;
   text-decoration: none;
-  transition: color 300ms var(--ease-in-out);
 }
 
 .site-header a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 0.25rem;
+  color: var(--yellow);
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.3em;
+  text-decoration-color: var(--magenta);
+  text-underline-offset: 0.35em;
+  text-decoration-skip-ink: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .site-header a:hover {
-    color: var(--highlight);
+    color: var(--yellow);
+    translate: 0.1em -0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header a {
+    transition:
+      color 250ms steps(3, end),
+      translate 250ms steps(3, end);
   }
 }
 
@@ -202,6 +229,7 @@ h1 {
 }
 
 .feature h1 {
+  font-size: clamp(2.5rem, 16cqi, 6.5rem);
   --offset-left: transparent;
   --offset-right: var(--paper);
   --offset-y: var(--offset);
