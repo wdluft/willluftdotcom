@@ -9,6 +9,21 @@
 /* ------------------------------------------------------------------ */
 /* Tokens                                                              */
 /* ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: "Bowlby One";
+  src: url("../fonts/bowlby-one-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Permanent Marker";
+  src: url("../fonts/permanent-marker-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   /* The site is dark-only: make Graffiti's light-dark() resolve dark. */
   color-scheme: dark;
@@ -21,21 +36,21 @@
   --yellow: #ffd43b;
   --paper: #fff4d6;
 
-  /* Graffiti's own tokens */
-  --bg-dark: var(--ink); /* open-props gray-12 */
-  --fg-dark: var(--paper); /* open-props gray-0 */
-  --primary: var(--cyan); /* open-props cyan-3 */
+  --bg-dark: var(--ink);
+  --fg-dark: var(--paper);
+  --primary: var(--cyan);
   --accent: var(--primary);
 
   /* Site tokens */
   --highlight: var(--yellow); /* open-props yellow-4: link and nav hover */
-  --highlight-dark: var(
-    --yellow
-  ); /* open-props yellow-6: icon hover on the cyan card */
+  --highlight-dark: var(--yellow); /* icon hover on the cyan card */
   --ease-in-out: cubic-bezier(0.1, 0, 0.9, 1); /* open-props ease-in-out-1 */
   --ease-out: cubic-bezier(0.25, 0, 0.5, 1); /* open-props ease-1 */
   --max-content-width: 768px;
   --page-padding: 3rem;
+
+  --font-display: "Bowlby One", Impact, "Arial Black", sans-serif;
+  --font-tag: "Permanent Marker", "Comic Sans MS", cursive;
 }
 
 /* ------------------------------------------------------------------ */
