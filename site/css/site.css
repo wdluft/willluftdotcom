@@ -103,6 +103,29 @@ a {
 }
 
 /* ------------------------------------------------------------------ */
+/* Typography                                                         */
+/* ------------------------------------------------------------------ */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  --offset: 0.04em;
+  --offset-left: var(--cyan);
+  --offset-right: var(--magenta);
+  --offset-y: 0;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  text-shadow:
+    calc(var(--offset) * -1) 0 var(--offset-left),
+    var(--offset) var(--offset-y) var(--offset-right);
+}
+
+/* ------------------------------------------------------------------ */
 /* Header / nav                                                        */
 /* ------------------------------------------------------------------ */
 .site-header {
@@ -179,8 +202,9 @@ a {
 }
 
 .feature h1 {
-  font-size: 3.5rem;
-  font-style: italic;
+  --offset-left: transparent;
+  --offset-right: var(--paper);
+  --offset-y: var(--offset);
 }
 
 .tagline {
