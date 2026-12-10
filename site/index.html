@@ -12,13 +12,21 @@
     />
     <link rel="canonical" href="https://willluft.com/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/bowlby-one-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="css/graffiti.css" />
     <link rel="stylesheet" href="css/site.css" />
   </head>
-  <body>
+  <body class="halftone">
     <a class="visually-hidden skip-link" href="#main">Skip to content</a>
 
     <header class="header site-header">
+      <a class="wordmark" href="./" aria-label="Will Luft, home">WL</a>
       <nav aria-label="Main">
         <ul>
           <li><a href="./" aria-current="page">home</a></li>
@@ -29,6 +37,7 @@
     </header>
 
     <main id="main" class="feature stack">
+      <p class="caption feature-caption">Meanwhile, on Long Island…</p>
       <h1>Will Luft</h1>
 
       <ul class="social cluster no-list">
@@ -102,11 +111,16 @@
         </li>
       </ul>
 
-      <p class="tagline">
-        Information &amp; Business Technology | Leathercrafter | Cantor | Soccer
-        &amp; Volleyball Player | Dad | Long Islander | Chelsea FC &amp; NY
-        Islanders &amp; Green Bay Packers Fan | Runner
-      </p>
+      <ul class="chips cluster no-list" aria-label="About Will">
+        <li>Information &amp; Business Technology</li>
+        <li><a href="leather/">Leathercrafter</a></li>
+        <li>Cantor</li>
+        <li>Soccer &amp; Volleyball Player</li>
+        <li>Dad</li>
+        <li>Long Islander</li>
+        <li>Chelsea FC &amp; NY Islanders &amp; Green Bay Packers Fan</li>
+        <li>Runner</li>
+      </ul>
     </main>
   </body>
 </html>

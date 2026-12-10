@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#030507"/>
-  <path d="M4 9.5 7.5 22.5 11 14 14.5 22.5 18 9.5M21.5 9.5V22.5H28" fill="none" stroke="#66d9e8" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- "WL" printed off register: cyan and magenta plates shifted apart
+       behind the Newsprint letters, on a Key Ink tile. -->
+  <defs>
+    <path id="wl" d="M4 9.5 7.5 22.5 11 14 14.5 22.5 18 9.5M21.5 9.5V22.5H28"/>
+  </defs>
+  <rect width="32" height="32" rx="6" fill="#0b0a12"/>
+  <g fill="none" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#wl" stroke="#66d9e8" x="-1.25"/>
+    <use href="#wl" stroke="#ff4fa3" x="1.25"/>
+    <use href="#wl" stroke="#fff4d6"/>
+  </g>
 </svg>

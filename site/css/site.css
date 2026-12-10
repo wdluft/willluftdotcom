@@ -2,8 +2,8 @@
   willluft.com site styles.
   Loaded after graffiti.css. Every Graffiti rule lives in an @layer, so these
   unlayered rules win over Graffiti regardless of specificity.
-  Colour values approximate the open-props tokens the old React site used
-  (gray-0, gray-12, cyan-3, yellow-4, yellow-6).
+  Visual direction: comic-book print. Four process inks (cyan, magenta,
+  yellow, key) printed slightly off register on a night-sky page.
 */
 
 /* ------------------------------------------------------------------ */
@@ -36,14 +36,14 @@
   --yellow: #ffd43b;
   --paper: #fff4d6;
 
+  /* Graffiti's own tokens */
   --bg-dark: var(--ink);
   --fg-dark: var(--paper);
   --primary: var(--cyan);
   --accent: var(--primary);
 
   /* Site tokens */
-  --highlight: var(--yellow); /* open-props yellow-4: link and nav hover */
-  --highlight-dark: var(--yellow); /* icon hover on the cyan card */
+  --highlight: var(--yellow); /* link and nav hover */
   --ease-in-out: cubic-bezier(0.1, 0, 0.9, 1); /* open-props ease-in-out-1 */
   --ease-out: cubic-bezier(0.25, 0, 0.5, 1); /* open-props ease-1 */
   --max-content-width: 768px;
@@ -51,8 +51,12 @@
 
   --font-display: "Bowlby One", Impact, "Arial Black", sans-serif;
   --font-tag: "Permanent Marker", "Comic Sans MS", cursive;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --focus-ring: 3px solid var(--yellow);
   --focus-ring-offset: 4px;
+
+  /* Animate "on twos": three held positions instead of a smooth slide. */
+  --on-twos: 250ms steps(3, end);
 }
 
 @media (max-width: 768px) {
@@ -80,7 +84,9 @@ img {
 
 a {
   color: inherit;
-  text-decoration-color: var(--primary);
+  text-decoration-color: var(--cyan);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.2em;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -110,6 +116,20 @@ a {
   --focus-ring: 2px solid var(--fg);
 }
 
+/* Halftone dots: page decoration on the home and 404 pages. They sit
+   behind solid panels only, never directly behind text. */
+.halftone::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--magenta) 30%, transparent 33%);
+  background-size: 12px 12px;
+  opacity: 0.35;
+  mask-image: radial-gradient(45% 45% at 70% 62%, #000, transparent);
+}
+
 /* ------------------------------------------------------------------ */
 /* Typography                                                         */
 /* ------------------------------------------------------------------ */
@@ -134,8 +154,37 @@ h1 {
 }
 
 .page,
-.feature {
+.feature,
+.about-text {
   container-type: inline-size;
+}
+
+/* Caption box: the yellow narrator box from comics. Short labels only. */
+.caption {
+  inline-size: fit-content;
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  background-color: var(--yellow);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 0.25rem 0.25rem 0 var(--magenta);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  rotate: -1.5deg;
+}
+
+/* Hand-lettered scrawl: one per page at most, always decorative. */
+.scrawl {
+  margin: 0;
+  font-family: var(--font-tag);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  line-height: 1.1;
+  color: var(--yellow);
+  rotate: -4deg;
 }
 
 /* ------------------------------------------------------------------ */
@@ -157,6 +206,16 @@ h1 {
   text-decoration: none;
 }
 
+.site-header .wordmark {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--paper);
+  text-shadow:
+    -0.06em 0 var(--cyan),
+    0.06em 0 var(--magenta);
+}
+
 .site-header a[aria-current="page"] {
   color: var(--yellow);
   text-decoration-line: underline;
@@ -176,8 +235,8 @@ h1 {
 @media (prefers-reduced-motion: no-preference) {
   .site-header a {
     transition:
-      color 250ms steps(3, end),
-      translate 250ms steps(3, end);
+      color var(--on-twos),
+      translate var(--on-twos);
   }
 }
 
@@ -185,6 +244,63 @@ h1 {
   .site-header,
   .site-header ul {
     justify-content: center;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Sticker buttons: the social links and the 404 button               */
+/* ------------------------------------------------------------------ */
+.social a,
+.cta {
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  background-color: var(--paper);
+  box-shadow: 0.25rem 0.25rem 0 var(--ink);
+}
+
+.cta {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--yellow);
+  box-shadow: 0.35rem 0.35rem 0 var(--magenta);
+  font-weight: var(--fw-bold);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social a:hover {
+    background-color: var(--yellow);
+    translate: -2px -2px;
+    box-shadow: 0.4rem 0.4rem 0 var(--magenta);
+  }
+
+  .cta:hover {
+    translate: -2px -2px;
+    box-shadow: 0.5rem 0.5rem 0 var(--cyan);
+  }
+}
+
+/* Pressed: the sticker pushes down into its own shadow. */
+.social a:active,
+.cta:active {
+  translate: 0.25rem 0.25rem;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .social a,
+  .cta {
+    transition:
+      translate var(--on-twos),
+      box-shadow var(--on-twos),
+      background-color var(--on-twos);
   }
 }
 
@@ -197,33 +313,28 @@ h1 {
   padding: 0 var(--page-padding) var(--vs-base);
 }
 
-.page-leather {
-  padding-block-end: var(--page-padding);
-}
-
-.headshot {
-  inline-size: 250px;
-  border: 0.5rem solid var(--primary);
-  border-radius: 50%;
-}
-
 /* ------------------------------------------------------------------ */
 /* Home: rotated feature card                                          */
 /* ------------------------------------------------------------------ */
 .feature {
-  --gap: var(--vs-base);
-  --focus-ring: 2px solid var(--ink);
-  max-inline-size: var(--max-content-width);
+  --gap: var(--vs-m);
+  --focus-ring: 3px solid var(--ink);
+  position: relative;
+  inline-size: min(100% - 2 * var(--page-padding), var(--max-content-width));
   margin: 3rem auto 0;
-  padding: 3rem;
-  background-color: var(--primary);
+  padding: clamp(1.5rem, 6vw, 3rem);
+  background-color: var(--cyan);
   color: var(--ink);
-  transform: rotate(-2deg);
+  border: 4px solid var(--ink);
+  outline: 3px solid var(--paper);
+  box-shadow: 0.75rem 0.75rem 0 var(--magenta);
+  rotate: -2deg;
 }
 
 @media (max-width: 768px) {
   .feature {
-    transform: rotate(0deg);
+    rotate: none;
+    box-shadow: 0.5rem 0.5rem 0 var(--magenta);
   }
 }
 
@@ -234,25 +345,45 @@ h1 {
   --offset-y: var(--offset);
 }
 
-.tagline {
-  font-size: 1.5rem;
-  font-weight: var(--fw-bold);
-  line-height: var(--lh);
+/* "Meanwhile, on Long Island…" pinned over the card's top-left corner. */
+.feature-caption {
+  position: absolute;
+  inset-block-start: -1.1rem;
+  inset-inline-start: -0.75rem;
+  box-shadow: none;
+  rotate: -4deg;
 }
 
 .social {
-  --gap: 1.25rem;
+  --gap: 1rem;
 }
 
-.social a {
-  display: block;
+/* Tagline: one sticker label per item */
+.chips {
+  --gap: 0.5rem;
+}
+
+.chips li {
+  padding: 0.3rem 0.75rem;
+  background-color: var(--paper);
+  border: 3px solid var(--ink);
+  font-size: 1.05rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+}
+
+.chips li:has(a) {
+  background-color: var(--yellow);
+}
+
+.chips a {
   position: relative;
-  color: var(--ink);
-  transition: color 300ms var(--ease-in-out); /* exit */
+  font-size: inherit; /* Graffiti gives links their own size */
+  text-decoration: none;
 }
 
-/* Grow the tap target to at least 44px on smaller screens. */
-.social a::after {
+/* Grow the link's tap target to at least 44px without changing its look. */
+.chips a::after {
   --tap-target-minimum: 44px;
   --inset-by: min(0px, calc((100% - var(--tap-target-minimum)) / 2));
   content: "";
@@ -260,54 +391,249 @@ h1 {
   inset: var(--inset-by);
 }
 
+/* ------------------------------------------------------------------ */
+/* About                                                               */
+/* ------------------------------------------------------------------ */
+.page-about {
+  display: grid;
+  gap: var(--vs-l);
+  max-inline-size: 70rem;
+  padding-block: var(--vs-m) var(--vs-xl);
+}
+
 @media (min-width: 60rem) {
-  .social a::after {
-    display: none;
+  .page-about {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    column-gap: 4rem;
+    align-items: start;
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .social a:hover {
-    color: var(--highlight-dark);
-    transition-duration: 200ms; /* enter */
-  }
+.headshot-wrap {
+  display: grid;
+  justify-items: center;
+  gap: var(--vs-m);
+  justify-self: center;
+}
+
+/* The magenta disc behind the photo is the ring "printed" off register. */
+.headshot-wrap picture {
+  display: block;
+  position: relative;
+  isolation: isolate;
+}
+
+.headshot-wrap picture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background-color: var(--magenta);
+  translate: 0.75rem 0.6rem;
+}
+
+.headshot {
+  display: block;
+  inline-size: clamp(13rem, 50vw, 18rem);
+  border: 0.5rem solid var(--cyan);
+  border-radius: 50%;
+}
+
+.about-text {
+  --gap: var(--vs-l);
+  max-inline-size: 42rem;
+}
+
+.about-text section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vs-s);
+}
+
+.about-text p {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.65;
 }
 
 /* ------------------------------------------------------------------ */
-/* Leather image grid                                                  */
+/* Leather: comic-page gallery                                         */
 /* ------------------------------------------------------------------ */
+.page-leather {
+  --gap: var(--vs-m);
+  max-inline-size: 65rem;
+  padding-block-end: var(--vs-xl);
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--vs-s) var(--vs-m);
+}
+
+.page-leather > p {
+  max-inline-size: 42rem;
+  font-size: 1.15rem;
+  line-height: 1.65;
+}
+
+/* Every 9th photo becomes a big "splash" panel, alternating sides.
+   Works for any number of photos, so the Instagram deploy script
+   needs no changes. */
 .leather-grid {
-  grid-template-columns: repeat(3, 1fr);
-  padding-block-start: 0.5rem; /* plus the .stack gap = the old 1.5rem */
+  --gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: var(--gap);
+  padding-block-start: var(--vs-s);
+}
+
+.leather-grid li {
+  background-color: var(--panel);
+  border: 4px solid var(--ink);
+  outline: 3px solid var(--paper);
+  box-shadow: 0.4rem 0.4rem 0 var(--magenta);
+  overflow: hidden;
+}
+
+.leather-grid li:nth-child(9n + 1) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.leather-grid li:nth-child(18n + 10) {
+  grid-column: 2 / span 2;
+}
+
+.leather-grid a {
+  display: block;
+}
+
+/* The panel's own outline shows focus, because overflow: hidden
+   would clip an outline drawn on the link inside it. */
+.leather-grid a:focus-visible {
+  outline: none;
 }
 
 .leather-grid img {
+  display: block;
   inline-size: 100%;
+  block-size: 100%;
   /* Instagram posts can be portrait or landscape: crop to the square grid. */
   aspect-ratio: 1;
   object-fit: cover;
-  border: 0.5rem solid var(--primary);
+}
+
+.leather-grid li:has(:focus-visible) {
+  translate: -4px -4px;
+  outline-color: var(--yellow);
+  box-shadow: 0.75rem 0.75rem 0 var(--cyan);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .leather-grid li:hover {
+    translate: -4px -4px;
+    outline-color: var(--yellow);
+    box-shadow: 0.75rem 0.75rem 0 var(--cyan);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .leather-grid li {
+    transition:
+      translate var(--on-twos),
+      box-shadow var(--on-twos);
+  }
 }
 
 @media (max-width: 768px) {
   .leather-grid {
-    grid-template-columns: repeat(2, 1fr);
+    --gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .leather-grid img {
-    border-width: 0.25rem;
+  .leather-grid li {
+    border-width: 3px;
+    outline-width: 2px;
+    box-shadow: 0.25rem 0.25rem 0 var(--magenta);
+  }
+
+  .leather-grid li:nth-child(18n + 10) {
+    grid-column: span 2;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .leather-grid img {
-    transition: transform 250ms var(--ease-out);
+/* ------------------------------------------------------------------ */
+/* 404                                                                 */
+/* ------------------------------------------------------------------ */
+.page-404 {
+  display: grid;
+  gap: var(--vs-l);
+  justify-items: start;
+  align-items: center;
+  max-inline-size: 65rem;
+  padding-block: var(--vs-l) var(--vs-xl);
+}
+
+@media (min-width: 60rem) {
+  .page-404 {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 4rem;
   }
 
-  .leather-grid img:hover {
-    transform: scale(1.25);
-    transition-duration: 150ms;
+  .big-404 {
+    grid-row: span 2;
   }
+}
+
+.big-404 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 20vw, 14rem);
+  line-height: 1;
+  color: var(--ink);
+  -webkit-text-stroke: 0.03em var(--paper);
+  text-shadow:
+    -0.05em 0 var(--cyan),
+    0.05em 0.03em var(--magenta);
+  rotate: -4deg;
+}
+
+/* Speech bubble with a tail at the bottom left. */
+.speech {
+  position: relative;
+  max-inline-size: 28rem;
+  padding: 1.5rem 2rem;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  border-radius: 1.75rem;
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  inset-block-end: calc(-0.75rem - 2px);
+  inset-inline-start: 2.5rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  background-color: var(--paper);
+  border-inline-end: 4px solid var(--ink);
+  border-block-end: 4px solid var(--ink);
+  rotate: 45deg;
+}
+
+.speech h1 {
+  margin-block-end: var(--vs-s);
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  text-shadow: none;
+}
+
+.speech p {
+  margin: 0;
+  font-size: 1.15rem;
 }
 
 /* ------------------------------------------------------------------ */
