@@ -2,6 +2,8 @@
 
 Personal site for Will Luft: static HTML and CSS built on [Graffiti](https://graffiti-ui.com/) (`@drop-in/graffiti` 4.30.0, vendored in `site/css/graffiti.css`). No JavaScript. The only build step swaps the leather gallery for the latest Instagram posts at deploy time (see below).
 
+The colors, type, motifs and components are documented in [DESIGN.md](DESIGN.md).
+
 ```
 site/
   index.html          /
