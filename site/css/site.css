@@ -13,16 +13,25 @@
   /* The site is dark-only: make Graffiti's light-dark() resolve dark. */
   color-scheme: dark;
 
+  /* Palette: CMYK + paper */
+  --ink: #0b0a12;
+  --panel: #1c1733;
+  --cyan: #66d9e8;
+  --magenta: #ff4fa3;
+  --yellow: #ffd43b;
+  --paper: #fff4d6;
+
   /* Graffiti's own tokens */
-  --bg-dark: #030507; /* open-props gray-12 */
-  --fg-dark: #f8f9fa; /* open-props gray-0 */
-  --primary: #66d9e8; /* open-props cyan-3 */
+  --bg-dark: var(--ink); /* open-props gray-12 */
+  --fg-dark: var(--paper); /* open-props gray-0 */
+  --primary: var(--cyan); /* open-props cyan-3 */
   --accent: var(--primary);
 
   /* Site tokens */
-  --highlight: #ffd43b; /* open-props yellow-4: link and nav hover */
-  --highlight-dark: #fab005; /* open-props yellow-6: icon hover on the cyan card */
-  --ink: var(--bg-dark); /* dark text on cyan */
+  --highlight: var(--yellow); /* open-props yellow-4: link and nav hover */
+  --highlight-dark: var(
+    --yellow
+  ); /* open-props yellow-6: icon hover on the cyan card */
   --ease-in-out: cubic-bezier(0.1, 0, 0.9, 1); /* open-props ease-in-out-1 */
   --ease-out: cubic-bezier(0.25, 0, 0.5, 1); /* open-props ease-1 */
   --max-content-width: 768px;
