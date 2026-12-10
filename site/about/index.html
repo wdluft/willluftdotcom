@@ -1,69 +1,102 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#030507">
-  <title>About · Will Luft</title>
-  <meta name="description" content="Will Luft works for DonorsChoose on the Information and Business Technology team, makes things out of leather, and plays soccer and volleyball.">
-  <link rel="canonical" href="https://willluft.com/about/">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/graffiti.css">
-  <link rel="stylesheet" href="../css/site.css">
-</head>
-<body>
-  <a class="visually-hidden skip-link" href="#main">Skip to content</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0a12" />
+    <title>About · Will Luft</title>
+    <meta
+      name="description"
+      content="Will Luft works for DonorsChoose on the Information and Business Technology team, makes things out of leather, and plays soccer and volleyball."
+    />
+    <link rel="canonical" href="https://willluft.com/about/" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="../fonts/bowlby-one-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../css/graffiti.css" />
+    <link rel="stylesheet" href="../css/site.css" />
+  </head>
+  <body>
+    <a class="visually-hidden skip-link" href="#main">Skip to content</a>
 
-  <header class="header site-header">
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="../">home</a></li>
-        <li><a href="./" aria-current="page">about</a></li>
-        <li><a href="../leather/">leather</a></li>
-      </ul>
-    </nav>
-  </header>
+    <header class="header site-header">
+      <a class="wordmark" href="../" aria-label="Will Luft, home">WL</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../">home</a></li>
+          <li><a href="./" aria-current="page">about</a></li>
+          <li><a href="../leather/">leather</a></li>
+        </ul>
+      </nav>
+    </header>
 
-  <main id="main" class="page stack">
-    <picture>
-      <source
-        type="image/avif"
-        srcset="../assets/headshot-250.avif 250w, ../assets/headshot-500.avif 500w, ../assets/headshot-750.avif 750w"
-        sizes="250px"
-      >
-      <img
-        class="headshot"
-        src="../assets/headshot-500.jpg"
-        srcset="../assets/headshot-250.jpg 250w, ../assets/headshot-500.jpg 500w, ../assets/headshot-750.jpg 750w"
-        sizes="250px"
-        width="500"
-        height="500"
-        fetchpriority="high"
-        alt="Headshot of Will Luft, a smiling man with a mustache and a ball cap in front of a bookshelf"
-      >
-    </picture>
-    <h1>About Will</h1>
-    <p>
-      I work for
-      <a href="https://www.donorschoose.org/">DonorsChoose</a> on
-      the Information and Business Technology team, primarily making
-      sure our procure-to-pay processes all run smoothly.
-    </p>
-    <p>
-      In 2021, I needed to get a gift for my wife for our
-      anniversary. I made her a leather bag from a kit, enjoying the
-      process so much that I dove head first into
-      <a href="../leather/">leathercraft</a>. I love working with
-      leather, where I make belts, card holders, key chains, valet
-      trays, and more.
-    </p>
-    <p>
-      I enjoy playing and watching sports - getting out and playing
-      soccer or volleyball at least once a week. You can also often
-      find me cheering for my favorite teams: Chelsea FC, the Green
-      Bay Packers, and the New York Islanders.
-    </p>
-  </main>
-</body>
+    <main id="main" class="page page-about">
+      <div class="headshot-wrap">
+        <picture>
+          <source
+            type="image/avif"
+            srcset="
+              ../assets/headshot-250.avif 250w,
+              ../assets/headshot-500.avif 500w,
+              ../assets/headshot-750.avif 750w
+            "
+            sizes="288px"
+          />
+          <img
+            class="headshot"
+            src="../assets/headshot-500.jpg"
+            srcset="
+              ../assets/headshot-250.jpg 250w,
+              ../assets/headshot-500.jpg 500w,
+              ../assets/headshot-750.jpg 750w
+            "
+            sizes="288px"
+            width="500"
+            height="500"
+            fetchpriority="high"
+            alt="Headshot of Will Luft, a smiling man with a mustache and a ball cap in front of a bookshelf"
+          />
+        </picture>
+        <p class="scrawl" aria-hidden="true">that's me!</p>
+      </div>
+
+      <div class="about-text stack">
+        <h1>About Will</h1>
+        <section aria-labelledby="day-job">
+          <h2 class="caption" id="day-job">Day job</h2>
+          <p>
+            I work for
+            <a href="https://www.donorschoose.org/">DonorsChoose</a> on the
+            Information and Business Technology team, primarily making sure our
+            procure-to-pay processes all run smoothly.
+          </p>
+        </section>
+        <section aria-labelledby="origin-story">
+          <h2 class="caption" id="origin-story">Origin story</h2>
+          <p>
+            In 2021, I needed to get a gift for my wife for our anniversary. I
+            made her a leather bag from a kit, enjoying the process so much that I
+            dove head first into
+            <a href="../leather/">leathercraft</a>. I love working with leather,
+            where I make belts, card holders, key chains, valet trays, and more.
+          </p>
+        </section>
+        <section aria-labelledby="game-day">
+          <h2 class="caption" id="game-day">Game day</h2>
+          <p>
+            I enjoy playing and watching sports - getting out and playing soccer
+            or volleyball at least once a week. You can also often find me
+            cheering for my favorite teams: Chelsea FC, the Green Bay Packers,
+            and the New York Islanders.
+          </p>
+        </section>
+      </div>
+    </main>
+  </body>
 </html>
